@@ -6,9 +6,9 @@
 
 One funny line for the [make.fun bounty](https://make.fun/bounty/u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6), written by `main.py` to `entry.txt`.
 
-> My New Year's resolution was to save money; by lunch I'd paid $14 for an app that congratulates me for not spending money.
+> Resolution: no sugar. Jan 1, 12:07 a.m.: I ate the emergency chocolate I'd hidden from myself in November, taped to a note in my handwriting: 'Nice try.'
 
-122 characters, inside the 160 limit.
+153 characters, inside the 160 limit.
 
 ## Run it
 

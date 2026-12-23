@@ -1,30 +1,32 @@
-"""Write the one funny line to entry.txt where the judge reads it."""
+"""Round 2: past-self sabotage. Write the resolution line to entry.txt."""
 
 import os
 
 LINE = (
-    "My New Year's resolution was to save money; by lunch I'd paid $14 "
-    "for an app that congratulates me for not spending money."
+    "Resolution: no sugar. Jan 1, 12:07 a.m.: I ate the emergency "
+    "chocolate I'd hidden from myself in November, taped to a note "
+    "in my handwriting: 'Nice try.'"
 )
 
 
-def main():
-    destinations = []
-    chosen = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if chosen:
-        destinations.append(chosen)
-    destinations.append("/output")
-    destinations.append(os.path.join(os.getcwd(), "output"))
-    for folder in destinations:
+def write_entry():
+    targets = []
+    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if env_dir:
+        targets.append(env_dir)
+    targets.extend(["/output", "./output"])
+
+    for directory in targets:
         try:
-            os.makedirs(folder, exist_ok=True)
-            path = os.path.join(folder, "entry.txt")
-            with open(path, "w", encoding="utf-8") as handle:
-                handle.write(LINE + "\n")
+            os.makedirs(directory, exist_ok=True)
+            path = os.path.join(directory, "entry.txt")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(LINE + "\n")
         except OSError:
-            pass
-    return 0
+            continue
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    write_entry()
+    print(LINE)
+    print(f"{len(LINE)} characters")

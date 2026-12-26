@@ -1,33 +1,26 @@
 import os
 
-LINE = (
-    "I promised Dad I'd quit sugar. Past me hid a bar in his toolbox, "
-    "note: 'He opens this Sunday. Confess Saturday.'"
-)
+LINE = "Sorry, Ben. I swore I'd stop finishing your sentences. At the altar you hesitated at 'I do,' so I finished it for you."
 
 
-def write_entry(directory):
-    os.makedirs(directory, exist_ok=True)
-    with open(os.path.join(directory, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
-
-
-def main():
-    targets = []
-    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if env_dir:
-        targets.append(env_dir)
-    targets.extend(["/output", os.path.join(os.getcwd(), "output")])
-    written = 0
-    for target in targets:
+def write_entry():
+    folders = [os.environ.get("MAKEFUN_OUTPUT_DIR"), "/output", "output"]
+    paths = []
+    for folder in folders:
+        if folder:
+            path = os.path.join(folder, "entry.txt")
+            if path not in paths:
+                paths.append(path)
+    for path in paths:
         try:
-            write_entry(target)
-            written += 1
+            folder = os.path.dirname(path)
+            if folder:
+                os.makedirs(folder, exist_ok=True)
+            with open(path, "w", encoding="utf-8") as handle:
+                handle.write(LINE + "\n")
         except OSError:
-            continue
-    if written == 0:
-        raise SystemExit("could not write entry.txt anywhere")
+            pass
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
